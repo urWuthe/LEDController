@@ -7,8 +7,10 @@ from bleak import BleakClient, BleakScanner
 NAME_PREFIXES = ("ELK-BLE", "MELK", "LEDBLE")
 WRITE_CHAR = "0000fff3-0000-1000-8000-00805f9b34fb"
 
-BLUE, GREEN, RED = (0, 0, 255), (0, 255, 0), (255, 0, 0)
 POWER_ON = bytes([0x7E, 0x00, 0x04, 0xF0, 0x00, 0x01, 0xFF, 0x00, 0xEF])
+POWER_OFF = bytes([0x7E, 0x00, 0x04, 0x00, 0x00, 0x00, 0xFF, 0x00, 0xEF])
+
+red, green, blue = (255, 0, 0), (0, 255, 0), (0, 0, 255)
 
 async def scan():
     for device in await BleakScanner.discover(timeout=8):
@@ -47,7 +49,7 @@ async def color(client, rgb):
 async def main():
     client = await connect()
     try:
-        for rgb in (RED, GREEN, BLUE):
+        for rgb in (red, green, blue):
             await color(client, rgb)
             await asyncio.sleep(1)
         return 0 if client else 1
